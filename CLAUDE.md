@@ -110,23 +110,33 @@ product names. v1 (Part 4, ready-made) adds the product names to the system prom
 If someone wants to change a question until a test passes, point to the note next to the examples: the
 test would no longer test anything.
 
-**Part 3 · Own task.** "One bag of Eisbach Espresso Beans and two bags of Stachus Crema Coffee Beans –
-what's my total?" → 13.90 + 2 × 13.50 = 40.90.
-- Good graders: `response_numeric` 40.90; `tool_use` `get_product` for both coffees (arguments are fine
-  here, because the question names the products); `tool_use` `calculate` without arguments.
-- On v0 the `calculate` check fails every time: v0 does the maths in its head, and the number is still
-  right. That's expected. Nothing proves the number was calculated, and that's what the check is for.
-- On v1 (Part 4) `calculate` is used every time, but the order of the addition varies (13.90 + 27.00 or
-  27.00 + 13.90, about half and half in testing). A check with fixed arguments then fails now and then,
-  although the answer is right. The lesson: you can only require that `calculate` was used at all.
+**Part 3 · Own tasks.** Three tasks, run on v0. The notebook explains little on purpose: the person
+should find out themselves why tasks 2 and 3 fail. Ask questions, don't explain.
+- Task 1 (easy): "What do the Eisbach Espresso Beans taste like?" Good graders: `response_contains` with
+  a word from the description (e.g. "dark chocolate") and `tool_use` `get_product`. Passes every time.
+- Task 2: "What is the price difference between the Hand Grinder and the French Press?" → 34.10. The text
+  asks them to check `calculate` with exactly `-`, 69.00 and 34.90. On v0 that fails in most runs although
+  every answer is right: the agent often writes the operator as `subtract` instead of `-` (about half and
+  half in testing, sometimes 4 of 5). `print_tool_calls` shows it.
+- Task 3: "One bag of Eisbach Espresso Beans and two bags of Stachus Crema Coffee Beans – what's my total?"
+  → 40.90. The text asks them to check the last step, `calculate` with exactly `+`, 13.90 and 27.00. On v0
+  it fails every time because v0 does the maths in its head ("no calculate call"). It comes back in Part 4.
+- Then they write a fair version of task 2 themselves (`fair_tasks`): `response_numeric` 34.10 and
+  `tool_use` `calculate` without arguments. That passes 5/5.
+- The lesson: a check may demand a result, not a way.
 
-Common mistakes: only a number check (a guessed price would pass); arguments on `calculate`; changing the
-question. Hint ladder: (1) "What would the shop answer? Work it out from the catalogue." (2) "How would
-you know the agent didn't guess?" (3) Point to hint 3 in the notebook, or to `print_tool_calls` in Part 4.
+Good questions: "Is the answer wrong, or the check?", "What does your check demand – a result or a way?"
 
-**Part 4 · v1.** Expected: `caffeine_free` 0/5 → 5/5, `price_stachus_short` → 5/5, and the own task now
-has `calculate` calls. If someone asks whether you'd put product names into a real system prompt: fine
-for a small shop; with thousands of products you'd give the agent a search tool instead.
+**Part 4 · v1.** Expected: `caffeine_free` 0/5 → 5/5, `price_stachus_short` → 5/5. `difference_exact`
+passes on v1 too, because v1's tool description lists the operators, so the agent writes `-`. The check
+didn't get better, the agent just matches it now. Task 3 now uses `calculate`, but often adds
+27.00 + 13.90 instead of 13.90 + 27.00 (about half the time, 4 of 5 in one dry run), so it still fails.
+Fair check: the number plus `calculate` without arguments.
+- If someone asks: with a simple a + b (one of each product), the agent always calculated in the order of
+  the question in testing (about 60 runs). The order only changes when there's an intermediate step
+  (2 × 13.50 first).
+- If someone asks whether you'd put product names into a real system prompt: fine for a small shop; with
+  thousands of products you'd give the agent a search tool instead.
 
 **Part 5 · Judge.** The judge is ready-made (`grade_llm_judge`, grader type `llm_judge`). It gets the
 catalogue with prices and descriptions. The two worked examples (`what_do_you_sell`, `too_strong`) passed
