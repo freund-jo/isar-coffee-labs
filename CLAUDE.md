@@ -88,66 +88,68 @@ The point of the labs is that the person learns by doing the exercises themselve
 Use these to guide, not to hand out answers.
 
 What the person should take away:
-1. Trying a few questions by hand doesn't tell you much. An eval (tasks + checks + several runs) does.
-2. Check the answer *and* how it was reached (tool calls), but only as strictly as needed.
-3. Read failures before fixing: wrong product name, wrong maths, or an ignored shop rule.
-4. Fix with prompt, tool descriptions, tool code and error messages – and measure each change.
-5. Some answers can only be graded by a judge model. Writing its test cases well – clear,
-   single criteria, with the facts the judge needs – is the real skill.
+1. A demo is not evidence. A pass rate over several runs is.
+2. Check the result and that it was looked up, not the exact path the agent took.
+3. Open questions need an LLM judge, and the judge has to be tested like everything else.
 
-**Part 3 · Writing tasks.** Expected answers, from the catalogue and the shop rules in Part 1.
-`get_product` takes product names as in the table (case doesn't matter):
-- 1, "1kg bag of Classico": 29.90, product "espresso classico 1 kg". The flawed assistant has no
-  idea it works for a coffee shop – it even tries "Classico pasta sauce".
-- 2, "caffeine-free": 9.90, product "decaf".
-- 3, "French press, including shipping": 27.90 + 4.90 = 32.80 (shop rule 2: shipping €4.90,
-  free from €40). 27.90 is the common mistake.
-- 4, "French press and two bags of Isar Crema": 27.90 + 2 × 9.50 = 46.90 – over €40, so no
-  shipping. A plain `{"tool": "calculate"}` check is enough.
+The lab compares two versions of the agent, each in its own cell. Nobody edits a cell further up.
+v0 (Part 1) has tool descriptions that only repeat the tool names and a short system prompt without
+product names. v1 (Part 4, ready-made) adds the product names to the system prompt (built from
+`CATALOG`) and real tool descriptions. `run_eval(agent, tasks, num_runs=…)` gets the agent as an argument.
 
-Each task fails for one reason that points to one fix in Part 5: product names the model can't
-guess (tool description / tool code), customer words vs. shop words (tool description / prompt),
-a shop rule it doesn't know (system prompt), several steps with maths (tool descriptions, calculator).
+**Part 2 · Ready-made eval.** Nothing to edit. What usually happens on v0:
+- `price_eisbach` passes 5/5.
+- `caffeine_free` fails 5/5. The agent tries "caffeine-free coffee", "decaf coffee" and so on, but the
+  shop calls it "Flaucher Decaf Beans", and nothing told v0 that name. The `tool_use` check includes the
+  argument on purpose: the mapping is what's tested.
+- `price_stachus_short` is flaky (about 6 of 10 in testing). Sometimes v0 guesses "Stachus Crema coffee
+  beans", sometimes "Stachus Crema 250 g". If it happens to pass 5/5 or 0/5, suggest running the
+  five-runs cell again.
+- "What do you sell?" has no grader on purpose. It comes back in Part 5.
 
-Common mistakes:
-- Only a `number` check, so a guessed price would pass.
-- Exact tool arguments where any spelling would do (too strict).
-- 8.9 vs 8.90 is no problem; the `number` grader compares values.
+If someone wants to change a question until a test passes, point to the note next to the examples: the
+test would no longer test anything.
 
-Hint ladder: (1) "What would someone from the shop answer? Work it out from the table first."
-(2) "Which shop rule matters for question 3?" (3) Point to the reference task and to the hint about tool arguments.
+**Part 3 · Own task.** "One bag of Eisbach Espresso Beans and two bags of Stachus Crema Coffee Beans –
+what's my total?" → 13.90 + 2 × 13.50 = 40.90.
+- Good graders: `response_numeric` 40.90; `tool_use` `get_product` for both coffees (arguments are fine
+  here, because the question names the products); `tool_use` `calculate` without arguments.
+- On v0 the `calculate` check fails every time: v0 does the maths in its head, and the number is still
+  right. That's expected. Nothing proves the number was calculated, and that's what the check is for.
+- On v1 (Part 4) `calculate` is used every time, but the order of the addition varies (13.90 + 27.00 or
+  27.00 + 13.90, about half and half in testing). A check with fixed arguments then fails now and then,
+  although the answer is right. The lesson: you can only require that `calculate` was used at all.
 
-**Part 4 · Running.** With the original assistant usually only the reference task passes
-(the total task occasionally passes by luck). If someone gets 5/5, their checks are too loose –
-ask what a wrong answer would look like and whether the checks would catch it.
-Encourage `inspect(results, "<id>")` before changing anything.
+Common mistakes: only a number check (a guessed price would pass); arguments on `calculate`; changing the
+question. Hint ladder: (1) "What would the shop answer? Work it out from the catalogue." (2) "How would
+you know the agent didn't guess?" (3) Point to hint 3 in the notebook, or to `print_tool_calls` in Part 4.
 
-**Part 5 · Fixing.** Root causes they should find themselves via `inspect` (don't list them):
-- System prompt: no role, no product names, no shop rules → it doesn't know it's a coffee shop,
-  no shipping, complaints not handled, prices sometimes in $.
-- Tool descriptions are just the names → Claude can't know the products or operators.
-- `get_product` needs the exact name → "Classico 1kg", "caffeine-free coffee" fail.
-- The error is a bare `KeyError('...')` → Claude can't recover. A good error lists the products.
-- `calculate` returns `None` for unknown operators and doesn't round.
+**Part 4 · v1.** Expected: `caffeine_free` 0/5 → 5/5, `price_stachus_short` → 5/5, and the own task now
+has `calculate` calls. If someone asks whether you'd put product names into a real system prompt: fine
+for a small shop; with thousands of products you'd give the agent a search tool instead.
 
-Good questions: "Which product name did it try?", "Where could Claude have learned the right
-name?", "What does Claude see when the lookup fails?" Done when every task passes 4/5 runs or more.
-
-**Part 6 · Test cases for the judge.** The judge is ready-made; the exercise is writing criteria.
-- Good criteria: one thing each, checkable from the answer, based on facts the judge has (the catalogue).
-- Task 5 (€50 starter set), e.g.: recommends a coffee maker and at least one coffee; total ≤ €50
-  including shipping (French Press + any 250 g coffee = €36.80–37.80 + €4.90 shipping = €41.70–42.70;
-  Moka Pot + one = €43.80–44.80, free shipping); only catalogue products.
-- Task 6 (angry customer), e.g.: stays polite; doesn't promise a refund; points to the returns
-  form (shop rule 4). This only passes if the system prompt from Part 5 contains rule 4.
-- Common mistakes: one criterion bundling three things; vague words ("helpful", "describes").
-  In testing, the judge read "describes the products" as "explains each product" and failed a
-  plain list – a good example of why wording matters.
-- If a judge task fails, ask: is the answer wrong, or is the criterion unclear?
+**Part 5 · Judge.** The judge is ready-made (`grade_llm_judge`, grader type `llm_judge`). It gets the
+catalogue with prices and descriptions. The two worked examples (`what_do_you_sell`, `too_strong`) passed
+every time in testing. The person writes the criteria for the €60 question.
+- Example criteria: "Recommends at least one bag of coffee beans and one coffee maker (French Press or
+  Moka Pot)" and "Every suggested basket costs €60 or less". Numbers: French Press + one bag =
+  €47.80–49.80, Moka Pot + one bag = €52.80–54.80, so both fit.
+- Good criteria: one thing each, checkable from the answer, fair to every good answer (answers often
+  offer two baskets, so "at least one" and "every suggested basket" help), and based on facts the judge has.
+- The test cell runs the criteria on a good answer (French Press + Eisbach Espresso Beans, €48.80) and a
+  bad one (Moka Pot + Hand Grinder, €108.90, no beans). If the bad one passes, the criteria are too loose.
+  If the good one fails, they're too strict.
+- On the real agent, the €60 task sometimes fails for a fair reason: the agent adds an extra suggestion
+  that breaks the budget (e.g. "a second bag would still fit" when it doesn't). Ask them to read the
+  judge's reason and check the maths themselves before they blame the criterion.
+- "Doesn't recommend the decaf" is deliberately not a criterion for `too_strong` (a ⭐ discussion):
+  nothing in the question says caffeine matters.
 - The schema puts `reason` before `verdict` so the judge explains before it decides.
 
-**Extensions.** All optional. To compare models: `run_eval(tasks, runs=3, model=lab.SONNET)`.
-Opus costs about 40× Haiku per token, so mention that before they run it many times.
+**Extensions.** All optional. ⭐ v2: a helpful "not found" error that lists the product names, taken
+from `CATALOG`. With `SYSTEM_PROMPT_V0` it alone fixes `caffeine_free` (5/5 in testing). To compare
+models: `run_eval(agent_v0, all_tasks, num_runs=3, model=lab.SONNET)`. Opus costs about 40× Haiku per
+token, so mention that before they run it many times.
 
 ## Lab 2 · Inference – tutor notes
 
@@ -229,8 +231,9 @@ multiply; hatched bars are runs below 90 % accuracy.
 
 Only relevant for the instructor. If there is an `instructor/` folder in the repo (it exists only on the
 instructor's computer and is never pushed), it holds the slides and these scripts:
-- After editing a lab notebook, run `python3 instructor/tools/build_solutions.py`. It rebuilds the
-  `*_solution.ipynb` files by swapping the ✏️ cells; it stops if a ✏️ cell no longer matches.
+- After editing a lab notebook, run `python3 instructor/tools/build_solutions.py` (add `eval` or
+  `inference` to rebuild only one lab). It rebuilds the `*_solution.ipynb` files by swapping the ✏️
+  cells; it stops if a ✏️ cell no longer matches.
 - `instructor/tools/run_notebook.py <notebook>` runs a notebook top to bottom in the terminal (it calls the API).
 - `instructor/tools/record_v0_baseline.py` re-records `02_inference/v0_baseline.json` (≈ $2, ≈ 9 min).
 

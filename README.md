@@ -5,7 +5,7 @@ startup from Munich.
 
 | Lab | What you do | Time |
 |---|---|---|
-| **Lab 1 · Eval** – `01_eval/Eval.ipynb` | Test an AI assistant, fix it, and prove it got better | ~60 min |
+| **Lab 1 · Eval** – `01_eval/Eval.ipynb` | Build an eval: find out where an AI agent goes wrong, and prove that a change helped | ~60 min |
 | **Lab 2 · Inference** – `02_inference/Inference.ipynb` | Make an AI workflow fast and cheap without losing accuracy | ~60 min |
 
 Do Lab 1 first: Lab 2 uses its idea of an eval to check that every speed-up keeps the answers right.
