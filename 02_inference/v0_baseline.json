@@ -1,12 +1,12 @@
 {
  "note": "Recorded v0 run (Claude Opus 5.5), costs at Anthropic list prices.",
- "wall": 527.6150464999955,
+ "wall": 451.524088375,
  "rows": [
   {
    "id": "R-01",
    "record": {
     "decision": "refund",
-    "refund_eur": 14.8,
+    "refund_eur": 44.7,
     "reason": "within_return_window"
    },
    "checks": {
@@ -14,10 +14,10 @@
     "refund_eur": true,
     "reason": true
    },
-   "seconds": 32.87312216698774,
+   "seconds": 25.411330791999944,
    "calls": 4,
-   "cost": 0.129892,
-   "output_tokens": 2008,
+   "cost": 0.13125599999999998,
+   "output_tokens": 1947,
    "cache_read": 0,
    "cache_write": 0
   },
@@ -33,10 +33,10 @@
     "refund_eur": true,
     "reason": true
    },
-   "seconds": 32.08744933299022,
+   "seconds": 35.23733425,
    "calls": 4,
-   "cost": 0.140356,
-   "output_tokens": 2450,
+   "cost": 0.147564,
+   "output_tokens": 2678,
    "cache_read": 0,
    "cache_write": 0
   },
@@ -52,10 +52,10 @@
     "refund_eur": true,
     "reason": true
    },
-   "seconds": 43.99492579101934,
+   "seconds": 32.61832812500006,
    "calls": 4,
-   "cost": 0.14614,
-   "output_tokens": 2806,
+   "cost": 0.142644,
+   "output_tokens": 2517,
    "cache_read": 0,
    "cache_write": 0
   },
@@ -71,10 +71,10 @@
     "refund_eur": true,
     "reason": true
    },
-   "seconds": 30.54707891700673,
+   "seconds": 30.185769375000064,
    "calls": 4,
-   "cost": 0.136836,
-   "output_tokens": 2298,
+   "cost": 0.145364,
+   "output_tokens": 2548,
    "cache_read": 0,
    "cache_write": 0
   },
@@ -90,10 +90,10 @@
     "refund_eur": true,
     "reason": true
    },
-   "seconds": 45.05190304201096,
+   "seconds": 43.69292579099988,
    "calls": 4,
-   "cost": 0.16546,
-   "output_tokens": 3744,
+   "cost": 0.171424,
+   "output_tokens": 3917,
    "cache_read": 0,
    "cache_write": 0
   },
@@ -109,10 +109,10 @@
     "refund_eur": true,
     "reason": true
    },
-   "seconds": 41.44811883298098,
+   "seconds": 29.282821040999806,
    "calls": 4,
-   "cost": 0.150404,
-   "output_tokens": 2932,
+   "cost": 0.148164,
+   "output_tokens": 2706,
    "cache_read": 0,
    "cache_write": 0
   },
@@ -120,7 +120,7 @@
    "id": "R-07",
    "record": {
     "decision": "refund",
-    "refund_eur": 19.9,
+    "refund_eur": 24.9,
     "reason": "within_return_window"
    },
    "checks": {
@@ -128,10 +128,10 @@
     "refund_eur": true,
     "reason": true
    },
-   "seconds": 27.76023187499959,
+   "seconds": 27.933705749999945,
    "calls": 4,
-   "cost": 0.137884,
-   "output_tokens": 2364,
+   "cost": 0.136268,
+   "output_tokens": 2187,
    "cache_read": 0,
    "cache_write": 0
   },
@@ -147,10 +147,10 @@
     "refund_eur": true,
     "reason": true
    },
-   "seconds": 33.167067000002135,
+   "seconds": 26.136747499999956,
    "calls": 4,
-   "cost": 0.14202,
-   "output_tokens": 2547,
+   "cost": 0.14122400000000002,
+   "output_tokens": 2375,
    "cache_read": 0,
    "cache_write": 0
   },
@@ -166,10 +166,10 @@
     "refund_eur": true,
     "reason": true
    },
-   "seconds": 44.338885582983494,
+   "seconds": 40.44818175000023,
    "calls": 4,
-   "cost": 0.16278399999999998,
-   "output_tokens": 3496,
+   "cost": 0.16486800000000001,
+   "output_tokens": 3587,
    "cache_read": 0,
    "cache_write": 0
   },
@@ -177,7 +177,7 @@
    "id": "R-10",
    "record": {
     "decision": "refund",
-    "refund_eur": 49.0,
+    "refund_eur": 69.0,
     "reason": "within_return_window"
    },
    "checks": {
@@ -185,10 +185,10 @@
     "refund_eur": true,
     "reason": true
    },
-   "seconds": 34.482073666004,
+   "seconds": 30.506244582999898,
    "calls": 4,
-   "cost": 0.140056,
-   "output_tokens": 2612,
+   "cost": 0.14361200000000002,
+   "output_tokens": 2667,
    "cache_read": 0,
    "cache_write": 0
   },
@@ -196,7 +196,7 @@
    "id": "R-11",
    "record": {
     "decision": "refund",
-    "refund_eur": 23.3,
+    "refund_eur": 32.3,
     "reason": "within_return_window"
    },
    "checks": {
@@ -204,10 +204,10 @@
     "refund_eur": true,
     "reason": true
    },
-   "seconds": 33.215973167010816,
+   "seconds": 33.45833962500001,
    "calls": 4,
-   "cost": 0.14261200000000002,
-   "output_tokens": 2730,
+   "cost": 0.151328,
+   "output_tokens": 3002,
    "cache_read": 0,
    "cache_write": 0
   },
@@ -215,7 +215,7 @@
    "id": "R-12",
    "record": {
     "decision": "refund",
-    "refund_eur": 9.9,
+    "refund_eur": 14.9,
     "reason": "within_return_window"
    },
    "checks": {
@@ -223,10 +223,10 @@
     "refund_eur": true,
     "reason": true
    },
-   "seconds": 40.55269949999638,
+   "seconds": 26.506564249999883,
    "calls": 4,
-   "cost": 0.143896,
-   "output_tokens": 2634,
+   "cost": 0.140124,
+   "output_tokens": 2328,
    "cache_read": 0,
    "cache_write": 0
   },
@@ -234,7 +234,7 @@
    "id": "R-13",
    "record": {
     "decision": "refund",
-    "refund_eur": 23.9,
+    "refund_eur": 40.5,
     "reason": "within_return_window"
    },
    "checks": {
@@ -242,10 +242,10 @@
     "refund_eur": true,
     "reason": true
    },
-   "seconds": 34.3021914580022,
+   "seconds": 26.74252287499985,
    "calls": 4,
-   "cost": 0.135428,
-   "output_tokens": 2239,
+   "cost": 0.141764,
+   "output_tokens": 2435,
    "cache_read": 0,
    "cache_write": 0
   },
@@ -261,10 +261,10 @@
     "refund_eur": true,
     "reason": true
    },
-   "seconds": 53.79260812498978,
+   "seconds": 43.36180941700013,
    "calls": 4,
-   "cost": 0.16626,
-   "output_tokens": 3723,
+   "cost": 0.15787600000000002,
+   "output_tokens": 3298,
    "cache_read": 0,
    "cache_write": 0
   }

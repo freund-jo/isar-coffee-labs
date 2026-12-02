@@ -154,29 +154,30 @@ A spare part. No warranty. Unopened returns within 30 days as usual.
 
 | Product | Price (€) |
 |---|---|
-| Espresso Classico (250 g) | 8.90 |
-| Espresso Classico 1 kg | 29.90 |
-| Isar Crema (250 g) | 9.50 |
-| Isar Crema 1 kg | 32.90 |
-| Decaf (250 g) | 9.90 |
-| Decaf 1 kg | 34.90 |
-| Moka Pot | 34.90 |
-| French Press | 27.90 |
-| Gasket Set | 6.90 |
-| Hand Grinder | 49.00 |
-| Espresso Cups (set of 2) | 19.90 |
-| Milk Frother | 24.90 |
+| Isargold Signature Coffee Beans (250 g) | 12.90 |
+| Stachus Crema Coffee Beans (250 g) | 13.50 |
+| Eisbach Espresso Beans (250 g) | 13.90 |
+| Flaucher Decaf Beans (250 g) | 14.90 |
+| Moka Pot | 39.90 |
+| French Press | 34.90 |
+| Gasket Set | 7.90 |
+| Hand Grinder | 69.00 |
+| Espresso Cups (set of 2) | 24.90 |
+| Milk Frother | 29.90 |
 
 Shipping: €4.90 per order, free for orders of €40 or more.
 
-Our coffees, so you can answer questions about them:
+Our coffees, so you can answer questions about them. All are organic and fair trade, sold in
+250 g bags:
 
-- **Espresso Classico** – dark roast, 80 % Brazil, 20 % India Robusta. Chocolate, roasted nuts,
-  low acidity. Our most popular coffee for moka pots.
-- **Isar Crema** – medium roast, 100 % Arabica from Colombia and Ethiopia. Caramel, red berries,
-  a bright finish. Good in the French press and with milk.
-- **Decaf** – medium-dark roast, Colombia, decaffeinated with the Swiss Water process (no
-  chemicals). Cocoa and brown sugar.
+- **Isargold Signature Coffee Beans** – our house blend, medium roast. Balanced, caramel and
+  hazelnut, medium strength.
+- **Stachus Crema Coffee Beans** – medium roast, 100 % Arabica from Colombia and Ethiopia. Mild and
+  creamy, lots of crema, milk chocolate. Good with milk.
+- **Eisbach Espresso Beans** – dark roast, 80 % Brazil, 20 % India Robusta. Strong and intense,
+  dark chocolate, roasted nuts, low acidity. Our most popular coffee for moka pots.
+- **Flaucher Decaf Beans** – medium-dark roast, Colombia, decaffeinated with the Swiss Water process
+  (no chemicals). Smooth, cocoa and almond.
 
 All coffees are roasted in Munich every Tuesday and Friday and shipped within two days. The
 best-before date is 12 months after roasting. Bags have a one-way valve and should be stored
@@ -205,13 +206,13 @@ The date the claim came in is the date you count to (section 3).
 
 Past decisions, for when you're unsure. Each line: what happened → decision, refund, reason.
 
-1. Isar Crema 250 g, unopened, returned 6 days after delivery, the order was only this bag (shipping €4.90 paid) → refund, 14.40, within_return_window
-2. Espresso Classico 1 kg, unopened, returned 29 days after delivery, order of €29.90 only → refund, 34.80, within_return_window
-3. Decaf 250 g, unopened, 31 days after delivery → reject, 0, outside_return_window
-4. Isar Crema 1 kg, opened, "too sour for me" → reject, 0, opened_coffee
-5. Espresso Classico 250 g, opened, "changed my mind" → reject, 0, opened_coffee
-6. Decaf 250 g, opened, "beans smelled stale when I opened it, roast date 14 months ago" → replacement, 0, quality_issue
-7. Isar Crema 250 g, "bag arrived split open, beans all over the parcel" → replacement, 0, quality_issue
+1. Stachus Crema Coffee Beans, unopened, returned 6 days after delivery, the order was only this bag (shipping €4.90 paid) → refund, 18.40, within_return_window
+2. 2 × Eisbach Espresso Beans, both unopened, returned 29 days after delivery, order of €27.80 only (shipping €4.90 paid) → refund, 32.70, within_return_window
+3. Flaucher Decaf Beans, unopened, 31 days after delivery → reject, 0, outside_return_window
+4. Stachus Crema Coffee Beans, opened, "too sour for me" → reject, 0, opened_coffee
+5. Eisbach Espresso Beans, opened, "changed my mind" → reject, 0, opened_coffee
+6. Flaucher Decaf Beans, opened, "beans smelled stale when I opened it, roast date 14 months ago" → replacement, 0, quality_issue
+7. Stachus Crema Coffee Beans, "bag arrived split open, beans all over the parcel" → replacement, 0, quality_issue
 8. Moka Pot, 5 months old, "the handle broke off while pouring" → replacement, 0, warranty_defect
 9. Moka Pot, 2 weeks old, "valve hisses even with the right amount of water" → replacement, 0, warranty_defect
 10. Moka Pot, "I washed it in the dishwasher and now it's dark grey" → reject, 0, misuse
@@ -219,7 +220,7 @@ Past decisions, for when you're unsure. Each line: what happened → decision, r
 12. Moka Pot, "doesn't work on my new induction hob" → reject, 0, misuse
 13. French Press, 1 month old, "the mesh came off the plunger" → replacement, 0, warranty_defect
 14. French Press, "dropped it while washing up, glass broke" → reject, 0, misuse
-15. French Press, unopened, 12 days after delivery, part of a €46.90 order, only the press returned → refund, 27.90, within_return_window
+15. French Press, unopened, 12 days after delivery, part of a €48.80 order, only the press returned → refund, 34.90, within_return_window
 16. Hand Grinder, 8 months old, "crank snapped while grinding beans" → replacement, 0, warranty_defect
 17. Hand Grinder, "I ground some pepper in it and now it's stuck" → reject, 0, misuse
 18. Hand Grinder, unopened, 40 days after delivery, "changed my mind" → reject, 0, outside_return_window
@@ -227,19 +228,19 @@ Past decisions, for when you're unsure. Each line: what happened → decision, r
 20. Milk Frother, "dropped it in the sink, now dead" → reject, 0, misuse
 21. Espresso Cups, "one cup arrived broken" → replacement, 0, quality_issue
 22. Espresso Cups, "broke one when I dropped it" → reject, 0, misuse
-23. Espresso Cups, unopened, 8 days, part of a €54.80 order, only the cups returned → refund, 19.90, within_return_window
-24. Gasket Set, unopened, 10 days, order of €6.90 only → refund, 11.80, within_return_window
+23. Espresso Cups, unopened, 8 days, part of a €64.80 order, only the cups returned → refund, 24.90, within_return_window
+24. Gasket Set, unopened, 10 days, order of €7.90 only → refund, 12.80, within_return_window
 25. Email: "bought a moka pot at your market stand, the handle wobbles", photo of the receipt attached → replacement, 0, warranty_defect
 26. Email: "bought coffee at the Elisabethmarkt, it was stale", no receipt, no date → need_info, 0, missing_proof_of_purchase
 27. Email: "the French press from your stand cracked", no receipt → need_info, 0, missing_proof_of_purchase
-28. Web form: 2 × Decaf 250 g, unopened, 3 days, whole order (€19.80, shipping paid) → refund, 24.70, within_return_window
-29. Web form: Moka Pot + Espresso Classico 250 g, both unopened, whole order (€43.80, free shipping), 20 days → refund, 43.80, within_return_window
-30. Moka Pot, unopened, gift, 25 days after delivery, order of €34.90 only → refund, 39.80, within_return_window
-31. Isar Crema 250 g, unopened, 35 days, "forgot to send it back" → reject, 0, outside_return_window
+28. Web form: 2 × Flaucher Decaf Beans, unopened, 3 days, whole order (€29.80, shipping paid) → refund, 34.70, within_return_window
+29. Web form: Moka Pot + Eisbach Espresso Beans, both unopened, whole order (€53.80, free shipping), 20 days → refund, 53.80, within_return_window
+30. Moka Pot, unopened, gift, 25 days after delivery, order of €39.90 only → refund, 44.80, within_return_window
+31. Stachus Crema Coffee Beans, unopened, 35 days, "forgot to send it back" → reject, 0, outside_return_window
 32. French Press, 23 months old, "glass cracked on its own" → replacement, 0, warranty_defect
 33. Hand Grinder, "rusty after I washed it" → reject, 0, misuse
-34. Espresso Classico 250 g, "parcel arrived wet, bag soaked" → replacement, 0, quality_issue
-35. Web form: Isar Crema 1 kg, unopened, "changed my mind", 2 days, order of €32.90 only → refund, 37.80, within_return_window
+34. Eisbach Espresso Beans, "parcel arrived wet, bag soaked" → replacement, 0, quality_issue
+35. Web form: Isargold Signature Coffee Beans, unopened, "changed my mind", 2 days, order of €12.90 only → refund, 17.80, within_return_window
 36. Email with order number IC-7310: "French press plunger rod bent the first time I used it" → replacement, 0, warranty_defect
 
 ---

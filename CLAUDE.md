@@ -178,7 +178,7 @@ What the person should take away:
    item (date, name, the claim) goes after the cached part.
 
 Recorded v0 numbers are in `v0_baseline.json` (14 claims, recorded with Opus): see the report it
-prints in Part 3. Running v0 live costs ≈ $2 and takes ≈ 12 minutes – mention that before anyone
+prints in Part 3. Running v0 live costs ≈ $2 and takes ≈ 8 minutes – mention that before anyone
 sets `RUN_V0_LIVE = True`.
 
 The story: the care team sends standard replies per decision, so the AI only has to deliver the
@@ -208,9 +208,11 @@ claim on Haiku and on Sonnet, so the person sees which claims Haiku gets wrong; 
 R-07, R-13), everything else → `lab.SONNET`. Why: for those web forms the shop system has already
 worked out the days since delivery and the refund. Emails and "other" cases have to be worked out:
 R-11 (whole order by email – look up two prices, add shipping), R-12 (two bags, one opened – the system
-amount assumes the whole return and is wrong, the answer is 9.90), R-14 (frother "rinsed whole under
+amount assumes the whole return and is wrong, the answer is 14.90), R-14 (frother "rinsed whole under
 the tap" – that includes the handle, so it's misuse). In testing Haiku got all simple form claims right
-and those three wrong every time; Sonnet got everything right. The cell needs Lever 2 and 3 to be done.
+and those three (plus R-10, also an email) wrong every time; Sonnet got everything right. The cell needs
+Lever 2 and 3 to be done. The simple form claims are all free-shipping orders on purpose: Haiku without
+thinking leaves out refunded shipping, even when the form shows the right total.
 
 **Lever 5 · Streaming.** It doesn't make calls finish sooner. The cell streams v0's letter (text
 appears well before it's complete) and the short JSON record (first and last token almost
@@ -224,8 +226,8 @@ Batch API (`lab.via_gateway`); the cost effect is the same.
 
 **Part 5 · Sprint.** Suggested order: `one_call` → `structured` → `cache` → `routing` → `workers`.
 The scorecard shows two numbers against v0: how many times cheaper and how many times faster,
-counted only at ≥ 90 % accuracy. A fully optimised run reaches 100 % accuracy, roughly 150–180×
-cheaper and 10–15× faster. If accuracy drops below 90 %, look at which claims fail – usually R-11, R-12 or R-14 when Haiku does
+counted only at ≥ 90 % accuracy. A fully optimised run reaches 100 % accuracy, roughly 120×
+cheaper and 30× faster (December 2026 test run). If accuracy drops below 90 %, look at which claims fail – usually R-11, R-12 or R-14 when Haiku does
 everything (`"model": "haiku"`), or a schema without `reason`. `effort: "low"` saves tokens and usually keeps
 accuracy. Settings identical to v0 show the recorded run instead of calling the API.
 The holdout (H-01 reject – too late, H-02 misuse, H-03 misuse – pepper in the grinder) is for the end
