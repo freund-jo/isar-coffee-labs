@@ -99,6 +99,14 @@ v0 (Part 1) has tool descriptions that only repeat the tool names and a short sy
 product names. v1 (Part 4, ready-made) adds the product names to the system prompt (built from
 `CATALOG`) and real tool descriptions. `run_eval(agent, tasks, num_runs=…)` gets the agent as an argument.
 
+**Part 1 · Own questions.** The ✏️ cell is empty on purpose: the person writes their own question,
+like the sample questions above it, e.g. `ask("How does the Stachus Crema taste?", agent_v0)`. Any
+question about the shop works. If they don't know how to start, point them to the sample cell above.
+With the short name, v0 finds the Stachus Crema only about half the time (5 of 10 in testing);
+otherwise it answers "I couldn't find a product called Stachus Crema". That's fine and
+expected: the same question gives different results, which is the point of running tasks several times
+(Part 2). Questions with the full name ("Stachus Crema Coffee Beans") work every time.
+
 **Part 2 · Ready-made eval.** Nothing to edit. What usually happens on v0:
 - `price_eisbach` passes 5/5.
 - `caffeine_free` fails 5/5. The agent tries "caffeine-free coffee", "decaf coffee" and so on, but the
