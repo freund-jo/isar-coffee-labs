@@ -51,11 +51,14 @@ You need Python 3.10 or newer and VS Code with the *Python* and *Jupyter* extens
 If you use [Claude Code](https://claude.com/claude-code), open a terminal in this folder and run `claude`.
 
 - **Setup:** say "help me set up the labs". It knows the steps and opens the setup for you.
-- **The labs:** it acts as a tutor. It asks what you tried and gives you a hint instead of the
-  answer. If you want the full solution, just ask for it.
+- **The labs:** it acts as a tutor. It asks one or two questions first, then gives you the solution
+  and explains why. If you want the solution straight away, just ask for it.
 
-Using Claude.ai instead? Upload the notebook and start with: *"Be my tutor for this lab. Give me
-hints, not answers, unless I ask for the solution."*
+Other assistants such as GitHub Copilot read the same instructions from `AGENTS.md`.
+
+Using Claude.ai instead? Upload the notebook and start with: *"Be my tutor for this lab. Ask me one
+or two questions first, then give me the solution and explain why. If I ask for the solution, give it
+right away."*
 
 ## Solutions
 
@@ -76,7 +79,8 @@ your own notebook and try again.
 | `02_inference/v0_baseline.json` | A recorded run of the slow Lab 2 version, so you don't have to pay for it |
 | `setup_labs.py` | The one-time setup (step 3 above) |
 | `labs_common.py` | Connects the notebooks to Claude. You don't need to open it |
-| `CLAUDE.md` | Instructions for Claude, so it can help with the setup and act as your tutor |
+| `AGENTS.md` | Instructions for AI assistants, so they can help with the setup and act as your tutor |
+| `CLAUDE.md` | Points Claude Code to `AGENTS.md` |
 
 The setup also creates `.venv` (the Python environment) and `.env` (your key). Both stay on your
 computer – never share or upload `.env`.
